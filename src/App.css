@@ -1,0 +1,524 @@
+/* ===== GLOBAL ===== */
+* {
+  box-sizing: border-box;
+}
+:root {
+  /* 🌸 YOUR CHOSEN AESTHETIC COLORS ONLY */
+  --primary: #6B5A63;     /* main buttons */
+  --secondary: #B8A7A6;   /* highlights */
+  --accent: #C47BC0;      /* chatbot / glow */
+  --background: #F6F4F3;  /* page background */
+  --card: #FFFFFF;       /* cards */
+  --text: #3E3438;        /* main text */
+  --muted: #8A7F86;
+  --error:#E57373;
+  --success:#81C784;
+  --card-bg:#f7f5f6;
+  --card-bg-dark:#6d5b63;
+  --dark-main: #6b5a63;     /* dark mauve */
+  --light-main: #b7a6a6;    /* light mauve */
+  --card-bg: #f6f2f3;       /* very light soft background */
+  --text-main: #4b3f44;     /* dark text (not black) */
+
+       /* small text */
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+}
+
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  animation: fadeInUp 0.4s ease;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.streak-bar {
+  margin: 20px 0;
+  padding: 14px;
+  border-radius: 999px;
+  text-align: center;
+  color: var(--card);
+  font-weight: bold;
+  background: var(--primary)
+}
+
+/* ===== TASK ===== */
+.card,
+.task-card {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  background-color:var(--card-bg);
+  color:var(--text);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  animation: fadeInUp 0.3s ease;
+}
+body.dark .task-card {
+  background: var(--card-bg-dark);
+}
+
+.task-card h3 {
+  margin: 0;
+}
+
+.task-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+
+}
+.task-card:hover {
+  transform: translateY(-4px);
+}
+/* ===== CHAT MODAL ===== */
+.chat-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.chat-modal {
+  background-color: var(--card);
+  color: var(--text);
+  width: 420px;
+  max-width: 90%;
+  border-radius: 22px;
+  padding: 20px;
+  animation: fadeInUp 0.35s ease;
+}
+
+.chat-bubble {
+  background-color: var(--accent);
+  color: var(--card);
+  padding: 12px 14px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+
+.chat-input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #cbd5f5;
+  margin-top: 10px;
+}
+
+/* ===== LOGIN ===== */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 360px;
+  padding: 32px;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+  animation: fadeInUp 0.5s ease;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5f5;
+  margin-bottom: 12px;
+}
+/* ===== CREATE TASK WOW UI ===== */
+
+.create-task-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+  animation: slideUp 0.6s ease;
+}
+
+.create-task-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.create-task-header p {
+  margin-top: 6px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.create-task-form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  transition: all 0.25s ease;
+  background: #fff;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.save-btn {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(99, 102, 241, 0.4);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===== TOAST NOTIFICATION ===== */
+
+.toast-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.toast {
+  background: var(--card);
+  padding: 26px 32px;
+  border-radius: 18px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+  animation: pop 0.4s ease;
+  text-align: center;
+  max-width: 360px;
+}
+
+.toast h3 {
+  margin: 0;
+  color: var(--primary);
+}
+
+.toast p {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.success-icon {
+  font-size: 48px;
+  animation: float 1.6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+button {
+  background: var(--primary);
+  color: var(--card);
+  border: none;
+  border-radius: 14px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: all 0.9s ease;
+}
+
+button:hover {
+  background-color: var(--secondry);
+  color:var(--text);
+  transform: translateY(-2px);
+}
+
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-box {
+  background: #fff;
+  padding: 24px;
+  border-radius: 18px;
+  width: 320px;
+  text-align: center;
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Chatbot */
+/* BACKDROP */
+.chat-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* CHAT MODAL */
+.chat-modal {
+  background: var(--card-bg);
+  width: 380px;
+  max-width: 90%;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: popIn 0.25s ease;
+}
+
+/* HEADER */
+.chat-modal h3 {
+  margin: 0 0 14px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* QUESTION BUBBLE */
+.chat-bubble {
+  background: var(--light-main);
+  color: var(--text-main);
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+/* INPUT */
+.chat-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid var(--light-main);
+  outline: none;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.chat-input:focus {
+  border-color: var(--dark-main);
+}
+/* CHAT BUTTON CONTAINER */
+.chat-actions {
+  display: flex;
+  gap: 16px;            /* separation */
+  margin-top: 18px;
+}
+
+/* COMMON BUTTON STYLE */
+.chat-actions button {
+  flex: 1;              /* SAME SIZE */
+  height: 44px;
+  border-radius: 14px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* SEND BUTTON */
+.chat-actions .send-btn {
+  background: var(--dark-main);
+  color: #fff;
+}
+
+.chat-actions .send-btn:hover {
+  background: #5a4a52;   /* darker shade of same color */
+  transform: translateY(-1px);
+}
+
+/* CLOSE BUTTON */
+.chat-actions .close-btn {
+  background: var(--light-main);
+  color: var(--text-main);
+}
+
+.chat-actions .close-btn:hover {
+  background: var(--dark-main);
+  color: #fff;
+  transform: translateY(-1px);
+}
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+.primary-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.primary-btn:hover {
+  background-color: var(--secondary);
+  color: var(--text);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;   /* 👈 THIS separates them */
+}
+.header-actions button {
+  padding: 10px 18px;
+}
+.delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+.delete-btn:hover {
+  transform: scale(1.2);
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--primary-dark);
+  color: var(--text-light);
+  padding: 14px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  animation: slideUp 0.3s ease;
+  z-index: 999;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.overdue-badge {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #b45309;
+  background: rgba(180, 83, 9, 0.1);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+.task-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.task-filters button {
+  background: var(--card-bg);
+  color: var(--text-dark);
+  border-radius: 12px;
+  padding: 6px 14px;
+}
+/* ================================
+   🌙 NIGHT MODE – TASK FILTER FIX
+   ================================ */
+

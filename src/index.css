@@ -1,0 +1,172 @@
+/* ===== GLOBAL COLOR ENFORCEMENT ===== */
+:root {
+  --app-bg: #e9e3e5; /* mild shade of your light color */
+}
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: #b8a6a6;
+  color: #6b5b63;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+body{
+  background: var(--app-bg)
+}
+
+h1, h2, h3, h4, h5, h6,
+p, span, label, small, strong, b {
+  color: #6b5b63 !important;
+}
+
+#root {
+  min-height: 100vh;
+  background-color: #b8a6a6;
+}
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+}
+
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+/* ================================
+   INPUT / TEXTAREA FOCUS COLORS
+   ================================ */
+
+input,
+textarea,
+select {
+  border: 1.5px solid var(--secondary);
+  background-color: #fff;
+  color: var(--text);
+  transition: all 0.25s ease;
+}
+
+/* When user clicks or types */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(108, 90, 106, 0.25); /* soft glow */
+}
+::placeholder {
+  color: #9a8c98;
+}
+/* ===============================
+   GLOBAL INPUT + TEXTAREA FIX
+   (Kills browser blue/purple)
+================================ */
+
+input,
+textarea,
+select {
+  background-color: #f6f3f3;        /* light mauve background */
+  color: #6b5b63;                   /* dark mauve text */
+  border: 1.5px solid #b8a6a6;
+  border-radius: 12px;
+  outline: none;
+  box-shadow: none;
+  caret-color: #6b5b63;             /* typing cursor color */
+  transition: all 0.25s ease;
+}
+
+/* Placeholder text */
+input::placeholder,
+textarea::placeholder {
+  color: #9a8b8b;
+}
+
+/* Focus state (THIS IS THE MAIN FIX) */
+input:focus,
+textarea:focus,
+select:focus {
+  background-color: #f6f3f3;
+  color: #6b5b63;
+  border-color: #6b5b63;
+  box-shadow: 0 0 0 2px rgba(107, 91, 99, 0.25);
+}
+
+/* Chrome autofill FIX (yellow/blue removal) */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #6b5b63;
+  -webkit-box-shadow: 0 0 0px 1000px #f6f3f3 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Remove default blue outline on textarea resize */
+textarea {
+  resize: vertical;
+}
+input,
+textarea,
+select {
+  background-color: #b8a6a6 !important;
+  color: #6b5b63 !important;
+  border: 1.5px solid #6b5b63 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  caret-color: #6b5b63;
+}
+
+/* Focus */
+input:focus,
+textarea:focus,
+select:focus {
+  background-color: #b8a6a6 !important;
+  border-color: #6b5b63 !important;
+  box-shadow: 0 0 0 2px rgba(107, 91, 99, 0.3) !important;
+}
+
+/* Autofill kill */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #6b5b63 !important;
+  -webkit-box-shadow: 0 0 0 1000px #b8a6a6 inset !important;
+}
+button {
+  background-color: #6b5b63;
+  color: #b8a6a6;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: #5a4b52;
+}
+
+button:active,
+button:focus {
+  background-color: #6b5b63 !important;
+  color: #b8a6a6 !important;
+  outline: none;
+  box-shadow: none;
+}
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .task-card,
+  .create-task {
+    width: 100%;
+  }
+}
